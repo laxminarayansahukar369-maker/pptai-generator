@@ -1,0 +1,6 @@
+{
+  "name": "PPTAI Narrative Engine",
+  "description": "Avant-garde editorial presentation studio and AI narrative deck composer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

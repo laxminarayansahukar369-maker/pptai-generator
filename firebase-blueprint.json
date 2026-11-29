@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile created upon Google or Mobile OTP authentication via Firebase Auth.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Display name of the authenticated user.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address associated with the user account (empty string for phone-only users).",
+          "minLength": 0,
+          "maxLength": 254
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "E.164 formatted phone number (empty string for Google-only users).",
+          "minLength": 0,
+          "maxLength": 25
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "HTTPS URL for the user's profile avatar.",
+          "minLength": 0,
+          "maxLength": 1024,
+          "pattern": "^(|https://.*)$"
+        },
+        "authProvider": {
+          "type": "string",
+          "description": "Authentication method used by the user.",
+          "enum": ["google", "phone"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile document was first created."
+        },
+        "lastLogin": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the user's most recent authentication."
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "phoneNumber",
+        "photoURL",
+        "authProvider",
+        "createdAt",
+        "lastLogin"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile documents keyed by Firebase Auth UID. Strictly restricted to the owning authenticated user."
+    }
+  }
+}
